@@ -1,0 +1,29 @@
+{
+  "name": "flat-3d-modelling",
+  "version": "1.0.0",
+  "description": "Interactive sunlight and shadow study for Heliconia",
+  "scripts": {
+    "test": "node --test",
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "python3 -m http.server 3000 --bind 0.0.0.0 --directory dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ritwik-jha/flat-3d-modelling.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ritwik-jha/flat-3d-modelling/issues"
+  },
+  "homepage": "https://github.com/ritwik-jha/flat-3d-modelling#readme",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "lucide": "^1.96.0",
+    "three": "^0.175.0",
+    "vite": "^7.3.8"
+  }
+}

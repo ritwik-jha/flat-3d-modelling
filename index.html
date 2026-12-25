@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fafaf7" />
+    <link rel="icon" href="data:," />
+    <title>Heliconia • Sunlight study</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 40 40">
+          <g id="rays" stroke="#ed9512" stroke-width="3.2" stroke-linecap="round"></g>
+          <circle cx="20" cy="20" r="9" fill="#ffb325" />
+        </svg>
+      </div>
+      <strong>Heliconia</strong><span class="sep"></span><span class="sub">Sunlight study</span>
+      <button id="location"><i data-lucide="map-pin"></i>Bengaluru, India</button>
+      <button id="notes"><i data-lucide="info"></i><span>Model notes</span></button>
+    </header>
+    <main>
+      <div id="stage">
+        <canvas aria-label="3D sunlight model"></canvas>
+        <button class="pin" id="A" hidden>Block A</button
+        ><button class="pin" id="B" hidden>Block B</button>
+        <div id="compass" aria-label="True north">
+          <b>N</b
+          ><svg viewBox="0 0 32 32">
+            <path fill="#e09922" d="M16 0L23 16H9Z" />
+            <path fill="#b6b7ac" d="M16 32L23 16H9Z" />
+          </svg>
+        </div>
+        <div class="tools card">
+          <button id="plus" aria-label="Zoom in"><i data-lucide="plus"></i></button>
+          <button id="minus" aria-label="Zoom out"><i data-lucide="minus"></i></button>
+          <button id="reset" title="Reset camera" aria-label="Reset camera">
+            <i data-lucide="scan"></i>
+          </button>
+        </div>
+        <div class="timeline card">
+          <button id="play" aria-label="Play day"><i data-lucide="play"></i></button>
+          <div class="time"><strong id="clock"></strong> <small>IST</small></div>
+          <div class="track">
+            <input
+              id="time"
+              type="range"
+              min="330"
+              max="1140"
+              value="570"
+              aria-label="Time of day IST"
+            />
+            <div class="ticks">
+              <span>5:30 AM</span><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>7 PM</span>
+            </div>
+          </div>
+        </div>
+        <div id="hint">
+          Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right-drag to pan
+        </div>
+      </div>
+      <button id="expand" class="card" aria-label="Open controls">
+        <i data-lucide="sliders-horizontal"></i><span id="status">Controls</span>
+      </button>
+      <div id="mini"></div>
+      <div id="shade"></div>
+      <aside class="card">
+        <div class="heading">
+          Study controls<button id="close" aria-label="Collapse controls">
+            <i data-lucide="panel-left-close"></i>
+          </button>
+        </div>
+        <div class="scroll">
+          <div class="tabs">
+            <button id="campus" class="on"><i data-lucide="building-2"></i>Campus</button
+            ><button id="flat"><i data-lucide="box"></i>Flat inspector</button>
+          </div>
+          <section id="unit" hidden>
+            <div class="fields">
+              <label
+                >Block<select id="block">
+                  <option>A</option>
+                  <option>B</option>
+                </select></label
+              ><label>Floor<select id="floor"></select></label
+              ><label>Unit<select id="stack"></select></label>
+            </div>
+            <div id="meta"></div>
+            <label style="display: block; margin-top: 10px"
+              >Bedroom door placement
+              <select id="doorLayout">
+                <option value="east-west">East–west walls</option>
+                <option value="drawing">Side walls · DD.101</option>
+              </select>
+            </label>
+            <label id="legend"
+              ><input id="labels" type="checkbox" checked />Room samples <span>● Direct sun</span> ●
+              Shade</label
+            >
+            <button id="eye"><i data-lucide="eye"></i><span>Eye-level view</span></button>
+          </section>
+          <section>
+            <h2>Study date</h2>
+            <input id="date" type="date" min="1900-01-01" max="2100-12-31" aria-label="Custom date" />
+            <div id="seasons">
+              <button data-day="03-21">Mar 21<small>Equinox</small></button>
+              <button data-day="06-21">Jun 21<small>Summer solstice</small></button>
+              <button data-day="09-21">Sep 21<small>Equinox</small></button>
+              <button data-day="12-21">Dec 21<small>Winter solstice</small></button>
+            </div>
+          </section>
+          <section>
+            <h2>Sun position<span id="daylight"></span></h2>
+            <svg id="arc" viewBox="0 0 260 81" role="img" aria-label="Sun altitude through the day">
+              <defs>
+                <linearGradient id="fade" x2="0" y2="1">
+                  <stop stop-color="#ffc04d" stop-opacity=".42" />
+                  <stop offset="1" stop-color="#ffc04d" stop-opacity=".03" />
+                </linearGradient>
+              </defs>
+              <path id="fill" fill="url(#fade)" />
+              <path id="curve" stroke="#dbb062" stroke-width="1.5" fill="none" stroke-dasharray="4 4" />
+              <path id="passed" stroke="#efa51c" stroke-width="2" fill="none" />
+              <path d="M1 73H259" stroke="#d8d9d2" />
+              <path id="vertical" stroke="#d89b2b" stroke-dasharray="3 3" />
+              <g id="orb">
+                <circle r="12" fill="#ffb318" opacity=".19" />
+                <circle r="7.5" fill="#ffb318" stroke="white" stroke-width="2" />
+              </g>
+            </svg>
+            <div class="readings">
+              <div>
+                <small><i data-lucide="compass"></i>Azimuth</small><b id="az"></b>
+              </div>
+              <div>
+                <small><i data-lucide="sun-medium"></i>Altitude</small><b id="alt"></b>
+              </div>
+            </div>
+          </section>
+          <section class="quality">
+            <h2>Shadows</h2>
+            <div class="tabs"><button id="lite">Lite</button><button id="high">High</button></div>
+          </section>
+          <button id="done">View model</button>
+        </div>
+      </aside>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog">
+        <h1>Model notes</h1>
+        <button aria-label="Close"><i data-lucide="x"></i></button>
+      </form>
+      <p id="warning">
+        Approximate location and plan orientation. The Maps pin has not been verified. Adjust the values
+        below if you have survey data.
+      </p>
+      <form id="calibration">
+        <div class="fields">
+          <label
+            >Latitude °N<input id="lat" type="number" step="any" min="-89" max="89" required /></label
+          ><label
+            >Longitude °E<input id="lon" type="number" step="any" min="-180" max="180" required
+          /></label>
+        </div>
+        <div class="fields">
+          <label
+            >Plan north bearing °<input
+              id="north"
+              type="number"
+              min="-360"
+              max="360"
+              step="any"
+              required /></label
+          ><label
+            >Road bearing °<input id="bearing" type="number" min="0" max="360" step="any" required
+          /></label>
+        </div>
+        <p>Bearings run clockwise from true north. Use the eastbound direction for Soukya Main Road.</p>
+        <button class="primary">Apply to study</button>
+      </form>
+      <div id="details"></div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
